@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* 1. Semantic tokens. Dark mode later = override these under a .dark selector. */
+:root {
+  --canvas: #F4F0E7;
+  --surface: #FFFFFF;
+  --surface-sunken: #EAE4D6;
+  --ink: #20211F;
+  --ink-muted: #66655D;
+  --line: #DCD5C4;
+
+  --accent: #F36B4F;
+  --accent-strong: #E4553A;
+  --progress: #D9ED69;
+  --ai: #E4DDF2;
+  --ai-line: #C9BEE3;
+
+  --danger: #B5483E;
+  --danger-soft: #F2DAD5;
+}
+
+/* 2. Expose the tokens as Tailwind utilities (bg-canvas, text-ink, ...). */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-progress: var(--progress);
+  --color-ai: var(--ai);
+  --color-ai-line: var(--ai-line);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+}
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --shadow-card: 0 1px 2px rgb(32 33 31 / 0.06), 0 1px 1px rgb(32 33 31 / 0.04);
+}
+
+/* 3. Global defaults. */
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+}
