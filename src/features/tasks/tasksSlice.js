@@ -11,6 +11,9 @@ const tasksSlice = createSlice({
   name: 'tasks',
   initialState,
   reducers: {
+    setTasks(state, action) {
+      state.items = action.payload;
+    },
     addTask: {
       reducer(state, action) {
         state.items.push(action.payload);
@@ -69,8 +72,14 @@ const tasksSlice = createSlice({
   },
 });
 
-export const { addTask, updateTask, toggleTask, rescheduleTask, removeTask } =
-  tasksSlice.actions;
+export const {
+  setTasks,
+  addTask,
+  updateTask,
+  toggleTask,
+  rescheduleTask,
+  removeTask,
+} = tasksSlice.actions;
 
 export const selectAllTasks = (state) => state.tasks.items;
 

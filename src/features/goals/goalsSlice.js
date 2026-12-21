@@ -13,6 +13,9 @@ const goalsSlice = createSlice({
   name: 'goals',
   initialState,
   reducers: {
+    setGoals(state, action) {
+      state.items = action.payload;
+    },
     addGoal: {
       reducer(state, action) {
         state.items.unshift(action.payload);
@@ -81,6 +84,7 @@ const goalsSlice = createSlice({
 });
 
 export const {
+  setGoals,
   addGoal,
   updateGoal,
   removeGoal,

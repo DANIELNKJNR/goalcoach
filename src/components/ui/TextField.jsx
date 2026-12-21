@@ -4,11 +4,13 @@ function TextField({
   label,
   error,
   multiline = false,
+  maxLength,
   className = '',
   ...props
 }) {
   const id = useId();
   const Control = multiline ? 'textarea' : 'input';
+  const limit = multiline ? maxLength : (maxLength ?? 200);
 
   return (
     <div className={className}>
@@ -17,6 +19,7 @@ function TextField({
       </label>
       <Control
         id={id}
+        maxLength={limit}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}
         className={`w-full rounded-md border bg-surface px-3 py-2.5 text-sm placeholder:text-ink-muted ${
