@@ -1,6 +1,8 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { fetchAll } from '../../services/dataService';
+import { fetchProfile } from '../../services/profileService';
 import { setGoals } from '../goals/goalsSlice';
+import { DEFAULT_SETTINGS, setProfile } from '../settings/settingsSlice';
 import { setTasks } from '../tasks/tasksSlice';
 
 const initialState = {
@@ -53,18 +55,23 @@ export const loadCloudData =
   async (dispatch, getState) => {
     if (!silent) dispatch(loadStarted());
 
-    const result = await fetchAll();
+    const [data, profile] = await Promise.all([
+      fetchAll(),
+      fetchProfile(userId),
+    ]);
 
     // The user logged out or switched accounts while we were waiting.
     if (getState().auth.user?.id !== userId) return;
 
-    if (result.error) {
-      dispatch(silent ? writeFailed(result.error) : loadFailed(result.error));
+    const error = data.error || profile.error;
+    if (error) {
+      dispatch(silent ? writeFailed(error) : loadFailed(error));
       return;
     }
 
-    dispatch(setGoals(result.goals));
-    dispatch(setTasks(result.tasks));
+    dispatch(setGoals(data.goals));
+    dispatch(setTasks(data.tasks));
+    dispatch(setProfile(profile.profile ?? DEFAULT_SETTINGS));
     dispatch(loadSucceeded());
   };
 

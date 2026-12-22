@@ -24,7 +24,7 @@ function DataSection() {
     URL.revokeObjectURL(url);
   }
 
-  function handleReset() {
+  function handleClearChat() {
     clearLocalPreferences();
     window.location.reload();
   }
@@ -33,8 +33,8 @@ function DataSection() {
     <Card>
       <h3 className="text-lg font-semibold">Your data</h3>
       <p className="mt-1 mb-4 text-sm text-ink-muted">
-        Your goals, milestones and tasks are stored in your account. Coach chat
-        history and these settings stay on this device.
+        Your goals, milestones, tasks, name and coach style are stored in your
+        account. Coach chat history stays on this device.
       </p>
 
       <div className="flex flex-wrap items-center gap-2">
@@ -45,13 +45,13 @@ function DataSection() {
         {confirming ? (
           <>
             <span className="text-sm font-medium">
-              Delete chat history and settings on this device?
+              Delete chat history on this device?
             </span>
             <Button variant="ghost" onClick={() => setConfirming(false)}>
               Cancel
             </Button>
-            <Button variant="danger" onClick={handleReset}>
-              Yes, reset
+            <Button variant="danger" onClick={handleClearChat}>
+              Yes, clear it
             </Button>
           </>
         ) : (
@@ -60,7 +60,7 @@ function DataSection() {
             icon={Trash2}
             onClick={() => setConfirming(true)}
           >
-            Reset chat and settings
+            Clear chat history
           </Button>
         )}
       </div>

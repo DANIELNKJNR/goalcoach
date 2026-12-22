@@ -3,6 +3,7 @@ import authReducer from '../features/auth/authSlice';
 import coachReducer from '../features/coach/coachSlice';
 import goalsReducer from '../features/goals/goalsSlice';
 import settingsReducer from '../features/settings/settingsSlice';
+import '../features/sync/profileSync';
 import { syncListener } from '../features/sync/syncListeners';
 import syncReducer from '../features/sync/syncSlice';
 import tasksReducer from '../features/tasks/tasksSlice';

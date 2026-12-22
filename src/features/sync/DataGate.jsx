@@ -4,6 +4,7 @@ import { Outlet } from 'react-router-dom';
 import Button from '../../components/ui/Button';
 import { selectUser } from '../auth/authSlice';
 import { setGoals } from '../goals/goalsSlice';
+import { DEFAULT_SETTINGS, setProfile } from '../settings/settingsSlice';
 import { setTasks } from '../tasks/tasksSlice';
 import { loadCloudData, resetSync, selectSync } from './syncSlice';
 
@@ -20,6 +21,7 @@ function DataGate() {
     return () => {
       dispatch(setGoals([]));
       dispatch(setTasks([]));
+      dispatch(setProfile(DEFAULT_SETTINGS));
       dispatch(resetSync());
     };
   }, [userId, dispatch]);

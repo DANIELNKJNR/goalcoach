@@ -34,8 +34,8 @@ function ProfileSection() {
         />
 
         <p className="text-sm text-ink-muted">
-          Your dashboard and coach greet you by this name. It stays on this
-          device.
+          Your dashboard and coach greet you by this name. It's saved to your
+          account, so it follows you across devices.
         </p>
 
         <div className="flex items-center gap-3">
