@@ -26,7 +26,7 @@ function enqueue(task) {
   return run;
 }
 
-function onAction(actionCreator, buildRequest) {
+export function onAction(actionCreator, buildRequest) {
   syncListener.startListening({
     actionCreator,
     effect: async (action, api) => {

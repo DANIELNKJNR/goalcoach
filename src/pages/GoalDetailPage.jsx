@@ -10,6 +10,7 @@ import ProgressBar from '../components/ui/ProgressBar';
 import GoalForm from '../features/goals/GoalForm';
 import GoalTaskForm from '../features/goals/GoalTaskForm';
 import MilestoneSection from '../features/goals/MilestoneSection';
+import PlanWithAI from '../features/goals/PlanWithAI';
 import { getDeadlineInfo } from '../features/goals/goalUtils';
 import { selectAllGoals } from '../features/goals/goalsSlice';
 import TaskList from '../features/tasks/TaskList';
@@ -114,6 +115,8 @@ function GoalDetailPage() {
           label={`Progress for ${goal.title}`}
         />
       </Card>
+
+      <PlanWithAI goal={goal} />
 
       <MilestoneSection goal={goal} />
 

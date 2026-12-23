@@ -21,7 +21,11 @@ import {
 import { selectAllGoals } from '../features/goals/goalsSlice';
 import { selectSettings } from '../features/settings/settingsSlice';
 import { selectAllTasks } from '../features/tasks/tasksSlice';
+import { requestCoachReply } from '../services/coachService';
 import { getTodayString } from '../utils/dates';
+
+const DEFAULT_NOTE =
+  'Replies are written by AI using your goals and tasks. Free accounts get 20 AI messages a day.';
 
 function CoachPage() {
   const dispatch = useDispatch();
@@ -30,6 +34,7 @@ function CoachPage() {
   const tasks = useSelector(selectAllTasks);
   const profile = useSelector(selectSettings);
   const [typing, setTyping] = useState(false);
+  const [note, setNote] = useState(DEFAULT_NOTE);
   const listRef = useRef(null);
 
   useEffect(() => {
@@ -37,19 +42,39 @@ function CoachPage() {
     if (list) list.scrollTop = list.scrollHeight;
   }, [messages.length, typing]);
 
-  function handleSend(text) {
+  async function handleSend(text) {
+    const history = messages
+      .slice(-6)
+      .map(({ role, text: messageText }) => ({ role, text: messageText }));
+
     dispatch(addMessage({ role: 'user', text }));
     setTyping(true);
 
-    const reply = getCoachReply(
-      text,
-      buildCoachContext(goals, tasks, getTodayString(), profile)
-    );
+    const today = getTodayString();
+    const result = await requestCoachReply({ message: text, history, today });
 
-    setTimeout(() => {
-      dispatch(addMessage({ role: 'coach', text: reply }));
-      setTyping(false);
-    }, 600 + Math.random() * 500);
+    let reply = result.reply;
+
+    if (reply) {
+      if (typeof result.remaining === 'number') {
+        setNote(
+          `${result.remaining} AI message${result.remaining === 1 ? '' : 's'} left today.`
+        );
+      }
+    } else {
+      reply = getCoachReply(
+        text,
+        buildCoachContext(goals, tasks, today, profile)
+      );
+      setNote(
+        result.error === 'limit'
+          ? "You've used today's AI messages. You'll get basic replies until tomorrow."
+          : "The AI coach isn't reachable right now, so you're getting basic replies."
+      );
+    }
+
+    dispatch(addMessage({ role: 'coach', text: reply }));
+    setTyping(false);
   }
 
   return (
@@ -95,9 +120,8 @@ function CoachPage() {
         </div>
       </section>
 
-      <p className="mt-3 text-xs text-ink-muted">
-        Preview mode: replies are generated from your goals and tasks, not by a
-        live AI. Real AI coaching comes in a later stage.
+      <p role="status" className="mt-3 text-xs text-ink-muted">
+        {note}
       </p>
     </>
   );
